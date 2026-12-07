@@ -102,5 +102,3 @@ test:
 targets:
   foreign:
     driver: foreign
-diagnostics:
-  warn: [XR-WIRE-003]
