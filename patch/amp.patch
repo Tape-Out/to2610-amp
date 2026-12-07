@@ -1,5 +1,5 @@
---- a/src/soc.v
-+++ b/src/soc.v
+--- a/src/soc.v	2026-12-07 13:21:07.827310055 +0900
++++ b/src/soc.v	2026-12-07 13:21:07.827310055 +0900
 @@ -105,6 +105,16 @@
    wire [29:0] word_aligned_addr = cpu_mem_addr[31:2];
  
@@ -115,33 +115,29 @@
        .icache_flush   (icache_flush),
        .IRQ3           (IRQ3),
        .IRQ7           (IRQ7),
-@@ -565,12 +600,80 @@
+@@ -565,12 +600,76 @@
        .PC             ()
    );
  
-+  kianv_harris_mc_edition #(
-+      .RESET_ADDR      (32'h2000_0000),
-+      .NUM_ENTRIES_ITLB(`NUM_ENTRIES_ITLB),
-+      .NUM_ENTRIES_DTLB(`NUM_ENTRIES_DTLB)
-+  ) kianv_B (
-+      .clk            (clk),
-+      .resetn         (resetn_soc && b_go),
-+      .sysclk_mhz_q8_8(sysclk_mhz_q8_8),
-+      .mem_ready      (b_ready),
-+      .mem_valid      (b_valid),
-+      .mem_wstrb      (b_wstrb),
-+      .mem_addr       (b_addr),
-+      .mem_wdata      (b_wdata),
-+      .mem_rdata      (cpu_mem_rdata),
-+      .access_fault   (b_fault),
-+      .timer_counter  (),
-+      .is_instruction (b_instr),
-+      .icache_flush   (),
-+      .IRQ3           (b_irq3),
-+      .IRQ7           (b_irq7),
-+      .IRQ9           (1'b0),
-+      .IRQ11          (b_meip),
-+      .PC             ()
++  wire [31:0] b_addr32;
++  assign b_addr = {2'b00, b_addr32};
++
++  amp_rt_core #(
++      .HARTID(32'h1)
++  ) rt_B (
++      .clk      (clk),
++      .resetn   (resetn_soc && b_go),
++      .valid    (b_valid),
++      .wstrb    (b_wstrb),
++      .addr     (b_addr32),
++      .wdata    (b_wdata),
++      .instr    (b_instr),
++      .ready    (b_ready),
++      .fault    (b_fault),
++      .rdata    (cpu_mem_rdata),
++      .irq_ext  (b_meip),
++      .irq_soft (b_irq3),
++      .irq_timer(b_irq7)
 +  );
 +
 +  amp_arb arb_I (
@@ -196,7 +192,7 @@
        (is_io    && io_ready) ||
        (hit_access_fault_valid && access_fault_ready);
  
-@@ -580,6 +683,7 @@
+@@ -580,6 +679,7 @@
        (hit_spi0 && spi0_ready)      ? spi0_rdata      :
        (hit_spi1 && spi1_ready)      ? spi1_rdata      :
        (hit_gpio && gpio_ready)      ? gpio_rdata      :

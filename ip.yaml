@@ -1,12 +1,12 @@
 name: to2610-amp
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-amp
   display_name: Two-core asymmetric chip, Linux beside an RTOS
-  summary: 'An asymmetric two-core chip for the ECOS 2610 shuttle: to2610-kvc with a second KianV core that runs an RTOS beside Linux, sharing the bus through an arbiter and talking through a page of doorbells.'
+  summary: 'An asymmetric big.LITTLE two-core chip for the ECOS 2610 shuttle: a KianV RV32IMA Sv32 Linux big core paired with a compact Hazard3 M-mode RTOS little core, sharing the bus through an arbiter and talking through a page of doorbells.'
   category: soc
   subcategories:
   - riscv
@@ -21,6 +21,7 @@ contract:
     dw: 32
 deps:
   gf180mcu-kianv-rv32ima-sv32: ^0.1
+  hazard3: ^0.1
   to2610-kvc: ^0.1
 emit:
 - kind: foreign
@@ -33,9 +34,12 @@ emit:
   - { glob: "build/src/*.v" }
   - build/src/sdram/mt48lc16m16a2_ctrl.v
   - { glob: "build/src/kianv_harris_edition/*.v" }
+  - { glob: "build/src/hazard3/*.v" }
+  - { glob: "build/src/hazard3/arith/*.v" }
   includes:
   - build/src
   - build/src/kianv_harris_edition
+  - build/src/hazard3
   # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
@@ -87,7 +91,7 @@ asic:
 tasks:
   src:
     desc: 拼源码树：黑盒仓拼好的那一份套上 patch/amp.patch，加本仓 hwsrc 里的仲裁与核间那一页
-    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}}
+    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.hazard3}}
   chip:
     desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段，再跑两个核一起的那一段
     run: bash htest/chip.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
@@ -98,3 +102,5 @@ test:
 targets:
   foreign:
     driver: foreign
+diagnostics:
+  warn: [XR-WIRE-003]

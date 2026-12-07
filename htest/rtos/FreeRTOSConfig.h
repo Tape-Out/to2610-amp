@@ -6,7 +6,7 @@
 /* 两个核轮着用一条总线，这个核比单核时慢一半上下：节拍放到 4 毫秒 */
 #define configTICK_RATE_HZ 250
 #define configMTIME_BASE_ADDRESS 0x0300bff8
-#define configMTIMECMP_BASE_ADDRESS 0x03004000
+#define configMTIMECMP_BASE_ADDRESS 0x03003ff8
 #define configISR_STACK_SIZE_WORDS 256
 /* 核没有数前导零的指令，「优化的任务选择」要 libgcc 的 __clzsi2；用通用的那一种 */
 #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0

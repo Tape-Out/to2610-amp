@@ -1,6 +1,6 @@
 # to2610-amp
 
-An asymmetric two-core chip for the ECOS 2610 shuttle: [`to2610-kvc`](https://github.com/Tape-Out/to2610-kvc) with a second KianV core that runs an RTOS beside Linux, sharing the bus through an arbiter and talking through a page of doorbells.
+An asymmetric two-core chip for the ECOS 2610 shuttle: [`to2610-kvc`](https://github.com/Tape-Out/to2610-kvc) paired with a compact Hazard3 M-mode core (`amp_rt_core`) that runs an RTOS beside Linux, sharing the bus through an arbiter and talking through a page of doorbells.
 
 ![maturity](https://img.shields.io/badge/maturity-simulated-yellow) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
 
@@ -8,7 +8,7 @@ The core is upstream's KianV, its submodule untouched, taken from [`gf180mcu-kia
 
 | File | What |
 |:--:|:--:|
-| `patch/amp.patch` | a second core in `soc.v`, reset to `0x2000_0000`, with its own CLINT at `0x0300_0000` |
+| `patch/amp.patch` | a heterogeneous Hazard3 little core (`amp_rt_core`) in `soc.v`, reset to `0x2000_0000`, with its own CLINT at `0x0300_0000` |
 | `hwsrc/amp_arb.v` | the arbiter: one access at a time, turns taken when both cores ask, three idle cycles before the bus changes hands |
 | `hwsrc/amp_ctl.v` | the inter-core page at `0x4004_0000`: `RUN`, a doorbell and a word in each direction |
 
