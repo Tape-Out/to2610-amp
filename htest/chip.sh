@@ -2,7 +2,7 @@
 # 整片测试，全部跑在 ran asic 出的那份 .v 上。测试台、片外模型来自黑盒仓，引导程序与测试台的引脚包装来自 to2610-kvc。
 #   hello、periph、isa、arch-test、boot  to2610-kvc 的五段原样跑：第二个核没放开时，这一颗与单核的那一颗一样
 #   amp    两个核一起：第一个核放开第二个核，第二个核上的 FreeRTOS 经核间那一页报数，门铃进第一个核的中断
-# 用法：chip.sh <输出目录> <gf180mcu-kianv-rv32ima-sv32 仓> <to2610-kvc 仓>。
+# 用法：chip.sh <输出目录> <kianv-soc 仓> <to2610-kvc 仓>。
 # 已经跑过 ran asic 的，把输出目录给 CHIP_ASIC
 set -euo pipefail
 cd "$(dirname "$0")/.."

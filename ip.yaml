@@ -10,7 +10,7 @@ identity:
   category: soc
   subcategories:
   - riscv
-  ip_family: kianriscv
+  ip_family: kianv
   integration_profile: []
   maturity: simulated
 contract:
@@ -91,10 +91,10 @@ asic:
 tasks:
   src:
     desc: 拼源码树：黑盒仓拼好的那一份套上 patch/amp.patch，加本仓 hwsrc 里的仲裁与核间那一页
-    run: bash htest/setup.sh {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.hazard3}}
+    run: bash htest/setup.sh {{dep.kianv-soc}} {{dep.hazard3}}
   chip:
     desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段，再跑两个核一起的那一段
-    run: bash htest/chip.sh {{out}} {{dep.gf180mcu-kianv-rv32ima-sv32}} {{dep.to2610-kvc}}
+    run: bash htest/chip.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 14400
 test:
   upstream:
