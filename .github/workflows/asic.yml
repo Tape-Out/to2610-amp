@@ -7,7 +7,7 @@ on:
         default: rtl2gds
 jobs:
   asic:
-    uses: Tape-Out/.github/.github/workflows/asic.yml@main
+    uses: Tape-Out/.github/.github/workflows/asic-flow.yml@main
     with:
       flow: ${{ inputs.flow }}
       apt: yosys
